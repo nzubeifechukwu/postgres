@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+  </head>
+  <body>
+    <p>Usernames: <%- usernames.map(user => user.username).join(", ") %></p>
+    <a href="/new">Add user</a>
+    <form action="/" method="get">
+      <label for="search">Search user: </label
+      ><input type="text" name="search" id="search" />
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>
