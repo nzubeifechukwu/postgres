@@ -7,7 +7,8 @@ const {
   createUsernamePost,
   getUsernames,
   createUsernameGet,
-  searchUsernames
+  getUsernamesSearch,
+  deleteUsernames,
 } = require("./controllers/usernameController");
 
 const app = express();
@@ -19,11 +20,10 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", getUsernames);
-app.get("/", searchUsernames);
-
 app.get("/new", createUsernameGet);
-
 app.post("/new", createUsernamePost);
+app.get("/search", getUsernamesSearch);
+app.post("/delete", deleteUsernames);
 
 app.listen(PORT, (error) => {
   if (error) throw error;

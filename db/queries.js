@@ -11,10 +11,19 @@ async function insertUsername(username) {
 
 async function searchUsernames(searchQuery) {
   const { rows } = await pool.query(
-    "SELECT * FROM usernames WHERE username LIKE ($1)",
+    "SELECT * FROM usernames WHERE LOWER(username) LIKE LOWER(($1))",
     [`%${searchQuery}%`]
   );
   return rows;
 }
 
-module.exports = { getAllUsernames, insertUsername, searchUsernames };
+async function deleteAllUsernames() {
+  await pool.query("TRUNCATE TABLE usernames");
+}
+
+module.exports = {
+  getAllUsernames,
+  insertUsername,
+  searchUsernames,
+  deleteAllUsernames,
+};

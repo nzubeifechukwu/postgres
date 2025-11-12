@@ -16,16 +16,22 @@ async function createUsernamePost(req, res) {
   res.redirect("/");
 }
 
-async function searchUsernames(req, res) {
-  const { search } = req.query;
-  const usernames = await db.searchUsernames(search);
+async function getUsernamesSearch(req, res) {
+  const { query } = req.query;
+  const usernames = await db.searchUsernames(query);
   console.log(usernames);
-  res.render("index", { usernames: usernames });
+  res.render("search", { usernames: usernames });
+}
+
+async function deleteUsernames(req, res) {
+  await db.deleteAllUsernames();
+  res.redirect("/");
 }
 
 module.exports = {
   getUsernames,
   createUsernameGet,
   createUsernamePost,
-  searchUsernames,
+  getUsernamesSearch,
+  deleteUsernames
 };
